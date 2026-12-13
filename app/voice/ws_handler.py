@@ -105,7 +105,7 @@ async def voice_endpoint(
                     text_frame = json.dumps(item)
                     await websocket.send_text(text_frame)
                     if isinstance(item, dict) and item.get("type") in (
-                        "ui_update", "state", "transcript", "response", "tts_chunk_done"
+                        "ui_update", "state", "transcript", "response", "tts_chunk_done", "wayfinding"
                     ):
                         logger.info(
                             f"  [DIAG] ws_writer: sent type={item.get('type')!r}"
@@ -267,6 +267,21 @@ async def voice_endpoint(
                     logger.info(
                         f"  [DIAG] ui_update enqueued: notification_sent "
                         f"host={event.get('host_name')!r}"
+                    )
+
+                # ── wayfinding ────────────────────────────────────────────
+                elif event_type == "wayfinding":
+                    if event_session and event_session != session_uuid:
+                        continue
+                    send_json({
+                        "type": "wayfinding",
+                        "destination": event.get("destination", ""),
+                        "route": event.get("route", []),
+                        "floor_changes": event.get("floor_changes", []),
+                        "total_seconds": event.get("total_seconds", 0),
+                    })
+                    logger.info(
+                        f"  [DIAG] wayfinding enqueued: destination={event.get('destination')!r}"
                     )
 
                 else:

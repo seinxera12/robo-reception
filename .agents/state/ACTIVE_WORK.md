@@ -6,7 +6,7 @@
 
 | Task / Issue / PR | Developer | Branch | Locked Paths / Resources | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *(none active)* | — | — | — | — |
+| Wayfinding Backend (`get_directions` + SVG assets) | seinxera12 | `feat/wayfinding-backend` | `data/building_graph.json`, `data/floor_plan_f*.svg`, `app/wayfinding/`, `app/tools/wayfinding.py`, `app/api/wayfinding.py`, `app/agent/{core,prompts}.py`, `app/voice/ws_handler.py`, `app/main.py`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `tests/test_wayfinding.py` | In Progress |
 
 ## Serialized Bottlenecks (Coordinate Sequentially on `dev`)
 - `uv.lock`, `requirements.txt`, `pyproject.toml` (dependency resolution)

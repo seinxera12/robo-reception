@@ -12,6 +12,7 @@ from app.config import settings
 from app.db.session import engine
 from app.api.health import router as health_router
 from app.api.acknowledge import router as acknowledge_router
+from app.api.wayfinding import router as wayfinding_router
 from app.voice.ws_handler import router as ws_router
 from app.voice.tts_handler import router as tts_router
 from app.chat.http_handler import router as chat_router
@@ -128,6 +129,7 @@ app = FastAPI(title="Robo Reception Assistant", lifespan=lifespan)
 
 app.include_router(health_router)
 app.include_router(acknowledge_router)
+app.include_router(wayfinding_router)
 app.include_router(ws_router)
 app.include_router(tts_router)
 app.include_router(chat_router)

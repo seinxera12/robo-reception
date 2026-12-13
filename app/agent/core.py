@@ -132,6 +132,7 @@ def _register_tools() -> None:
     import app.tools.info           # get_info
     import app.tools.notifications  # notify_host
     import app.tools.hosts          # list_hosts
+    import app.tools.wayfinding     # get_directions
 
 
 _register_tools()
