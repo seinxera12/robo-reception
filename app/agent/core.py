@@ -17,7 +17,7 @@ def _get_model() -> GroqModel:
     """Return configured Groq model, passing api_key explicitly from settings."""
     from pydantic_ai.providers.groq import GroqProvider
     return GroqModel(
-        "meta-llama/llama-4-scout-17b-16e-instruct",
+        settings.llm_model,
         provider=GroqProvider(api_key=settings.groq_api_key or "placeholder-set-GROQ_API_KEY"),
     )
 
