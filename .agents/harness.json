@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "base_branch": "dev",
+  "merge_strategy": "merge_commit",
+  "snapshot_file": ".agents/state/CODEBASE_FACTS.md",
+  "tracked_docs": [
+    ".agents/state/ARCHITECTURE.md",
+    ".agents/state/HANDOFF.md",
+    ".agents/state/OPEN_ISSUES.md",
+    ".agents/DEV_WORKFLOW.md"
+  ],
+  "budgets": {
+    "AGENTS.md": 150,
+    ".agents/state/CODEBASE_FACTS.md": 200,
+    ".agents/state/ARCHITECTURE.md": 180
+  },
+  "diff_limits": {
+    "max_log_lines": 30,
+    "max_file_diff_lines": 40,
+    "max_total_diff_lines": 200,
+    "excluded_basenames": [
+      "uv.lock",
+      "requirements.txt",
+      "CODEBASE_FACTS.md"
+    ]
+  },
+  "snapshot_config": {
+    "max_tree_depth": 3,
+    "ignore_dirs": [
+      ".git",
+      ".venv",
+      "venv",
+      "__pycache__",
+      ".pytest_cache",
+      ".ruff_cache",
+      ".vscode",
+      "dist",
+      "build",
+      "archive"
+    ],
+    "summarize_dirs": [
+      "tests",
+      "versions",
+      "logs"
+    ]
+  },
+  "prereq_paths": [
+    {
+      "path": ".venv",
+      "missing_hint": "Virtual environment missing — run 'uv sync' to create .venv and install dependencies."
+    }
+  ],
+  "runtime_guards": [
+    {
+      "name": "python",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "--version"
+      ],
+      "min_version": "3.11",
+      "bypass_env": "",
+      "bypass_contains": "",
+      "install_hint": "Install Python >= 3.11 and run 'uv sync' (see .python-version)."
+    }
+  ],
+  "verify_steps": [
+    {
+      "name": "syntax-check",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-B",
+        "-c",
+        "import ast, pathlib; [ast.parse(p.read_text(encoding='utf-8'), filename=str(p)) for p in sorted(pathlib.Path('app').rglob('*.py'))]"
+      ]
+    },
+    {
+      "name": "logging-smoke",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-B",
+        "test_logging_setup.py"
+      ]
+    }
+  ],
+  "commands": {
+    "sync": "uv run --no-sync python .agents/scripts/sync_check.py",
+    "anchor": "uv run --no-sync python .agents/scripts/sync_check.py --anchor",
+    "verify": "uv run --no-sync python .agents/scripts/verify_gate.py",
+    "snapshot": "uv run --no-sync python .agents/scripts/repo_snapshot.py",
+    "lint_harness": "uv run --no-sync python .agents/scripts/harness_lint.py"
+  }
+}
