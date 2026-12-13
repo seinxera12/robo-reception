@@ -1,5 +1,5 @@
 ---
-last_synced_commit: b9285a86912b9c4ba5604a8ba849a0fd9484773f
+last_synced_commit: 409db78e34707a1eb4e99042526fa5edba5f28bf
 watched_paths:
   - app/main.py
   - app/config.py
@@ -30,7 +30,7 @@ watched_paths:
   - `POST /chat/{kiosk_id}` runs `run_agent()` against the same Redis session and persists PydanticAI message history.
   - `GET /chat/{kiosk_id}/events?session_uuid=...` streams `robo:events` via SSE for browser badge updates.
 - **LLM Agent & Tools (`app/agent/`, `app/tools/`):**
-  - `app/agent/core.py`: PydanticAI `Agent` backed by Groq (`meta-llama/llama-4-scout-17b-16e-instruct`), `deps_type=RoboDeps`, `retries=2`. Tools are registered via `_register_tools()` *after* `agent` instantiation.
+  - `app/agent/core.py`: PydanticAI `Agent` backed by Groq (`settings.llm_model`), `deps_type=RoboDeps`, `retries=2`. Tools are registered via `_register_tools()` *after* `agent` instantiation.
   - `app/agent/prompts.py`: Dynamic system prompt builder injecting current timestamp and `checkin_stage`.
   - `app/tools/appointments.py`: `lookup_appointment` (exact code or `pg_trgm` fuzzy match `> 0.3`, confident `>= 0.45`, filters `status = 'scheduled'`), `check_availability`, `confirm_appointment`, `update_checkin_status` (publishes `checkin_complete`).
   - `app/tools/notifications.py`: `notify_host` (posts push notification to Ntfy with `/acknowledge/{appointment_id}?session_uuid=...` action link, sets `notification_sent`, publishes `notification_sent`).
