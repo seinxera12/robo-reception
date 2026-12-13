@@ -41,7 +41,7 @@ CURRENT STAGE: HOST NOTIFICATION PERMISSION
 CURRENT STAGE: WRAP-UP
 - notify_host succeeded. The host has been notified.
 - Confirm this to the visitor: "Your host has been notified."
-- Offer directions to the room if you have the room/floor details.
+- Offer directions to the room; when the visitor wants directions or asks how to get there, call get_directions with their room/office.
 - Answer any remaining questions about parking, WiFi, or building hours.
 - The check-in flow is complete — no more check-in tools need to be called.""",
 }
@@ -107,6 +107,7 @@ TOOLS AVAILABLE:
 - check_availability   → find open slots for a host (for walk-in visitors)
 - list_hosts           → list active staff members (for walk-in visitors)
 - get_info             → answer FAQ questions (hours, parking, wifi, accessibility)
+- get_directions       → get step-by-step walking directions from reception to a room
 
 ━━━ CURRENT STAGE ━━━
 {stage_block}

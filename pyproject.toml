@@ -13,6 +13,7 @@ dependencies = [
     "groq>=1.4.0",
     "httpx>=0.28.1",
     "kokoro>=0.9.4",
+    "networkx>=3.6.1",
     "numpy>=2.4.6",
     "psycopg2-binary>=2.9.12",
     "pydantic>=2.13.4",
@@ -33,3 +34,6 @@ dev = [
     "pytest>=9.0.3",
     "pytest-asyncio>=1.4.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

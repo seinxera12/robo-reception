@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500">
+  <rect x="0" y="0" width="700" height="500" fill="#0f172a" />
+  <rect x="30" y="50" width="640" height="410" rx="16" fill="#1e293b" stroke="#475569" stroke-width="3" />
+  <text x="50" y="85" fill="#e2e8f0" font-family="sans-serif" font-size="22" font-weight="bold">Floor 1</text>
+
+  <!-- Corridors -->
+  <path id="corridor-reception-lobby-f1" d="M 100 300 L 200 300" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+  <path id="corridor-lobby-f1-lift-f1" d="M 200 300 L 350 300" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+  <path id="corridor-lobby-f1-stairs-f1" d="M 200 300 L 350 200" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+  <path id="corridor-lobby-f1-toilet-f1" d="M 200 300 L 200 150" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+  <path id="corridor-lift-f1-cafeteria" d="M 350 300 L 500 350" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+  <path id="corridor-lift-f1-hr-01" d="M 350 300 L 550 200" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+  <path id="corridor-lift-f1-meeting-f1-a" d="M 350 300 L 450 150" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+
+  <!-- Nodes -->
+  <g id="node-reception">
+    <rect x="55" y="275" width="90" height="50" rx="8" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2" />
+    <text x="100" y="305" fill="#ffffff" font-family="sans-serif" font-size="12" text-anchor="middle">Reception</text>
+  </g>
+  <g id="node-lobby-f1">
+    <rect x="160" y="275" width="80" height="50" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+    <text x="200" y="305" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Lobby</text>
+  </g>
+  <g id="node-lift-f1">
+    <rect x="305" y="275" width="90" height="50" rx="8" fill="#0f766e" stroke="#2dd4bf" stroke-width="2" />
+    <text x="350" y="305" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Lift (F1)</text>
+  </g>
+  <g id="node-stairs-f1">
+    <rect x="305" y="175" width="90" height="50" rx="8" fill="#0f766e" stroke="#2dd4bf" stroke-width="2" />
+    <text x="350" y="205" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Stairs (F1)</text>
+  </g>
+  <g id="node-toilet-f1">
+    <rect x="160" y="125" width="80" height="50" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+    <text x="200" y="155" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Toilets</text>
+  </g>
+  <g id="node-cafeteria">
+    <rect x="455" y="325" width="90" height="50" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+    <text x="500" y="355" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Cafeteria</text>
+  </g>
+  <g id="node-hr-01">
+    <rect x="505" y="175" width="90" height="50" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+    <text x="550" y="205" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">HR Office</text>
+  </g>
+  <g id="node-meeting-f1-a">
+    <rect x="400" y="125" width="100" height="50" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+    <text x="450" y="155" fill="#f8fafc" font-family="sans-serif" font-size="11" text-anchor="middle">Meeting Room A</text>
+  </g>
+</svg>
