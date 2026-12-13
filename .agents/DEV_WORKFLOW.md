@@ -1,5 +1,5 @@
 ---
-last_synced_commit: fbfc8a04c048b67e7cd0097cdddeef56e9177de4
+last_synced_commit: b9285a86912b9c4ba5604a8ba849a0fd9484773f
 watched_paths:
   - AGENTS.md
   - CLAUDE.md

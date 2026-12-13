@@ -1,5 +1,5 @@
 ---
-last_synced_commit: fbfc8a04c048b67e7cd0097cdddeef56e9177de4
+last_synced_commit: b9285a86912b9c4ba5604a8ba849a0fd9484773f
 watched_paths:
   - app/main.py
   - app/config.py
@@ -21,9 +21,9 @@ watched_paths:
 > High-level design invariants and boundaries. Machine-generated file maps live in `.agents/state/CODEBASE_FACTS.md`.
 
 ## 1. Core Components & Boundaries
-- **Application Entrypoint (`app/main.py`):** FastAPI app with `lifespan` hook that runs `alembic upgrade head` in a worker thread, connects Redis (`app.state.redis`), pre-warms Faster-Whisper STT (`app.state.stt_model`) and Kokoro TTS, imports `app.agent.core` to register tools, mounts routers (`health`, `acknowledge`, `ws`, `tts`, `chat`), and serves `frontend/` at `/static`.
+- **Application Entrypoint (`app/main.py`):** FastAPI app with `lifespan` hook that runs `alembic upgrade head` in a worker thread, connects Redis (`app.state.redis`), pre-warms Faster-Whisper STT (`app.state.stt_model`) and Kokoro TTS, imports `app.agent.core` to register tools, mounts routers (`health`, `acknowledge`, `wayfinding`, `ws`, `tts`, `chat`), and serves `frontend/` at `/static`.
 - **Voice Pipeline (`app/voice/`):**
-  - `ws_handler.py`: WebSocket `/ws/voice/{kiosk_id}` (optional `?session_uuid=`). Runs 3 concurrent tasks: `ws_writer` (serialized `_send_queue`), `redis_listener` (pure-Python `_AsyncRESP2Parser` polling `robo:events`), and `audio_loop` (Silero VAD -> Faster-Whisper STT -> `run_agent()` -> `synthesise_stream()` Kokoro TTS).
+  - `ws_handler.py`: WebSocket `/ws/voice/{kiosk_id}` (optional `?session_uuid=`). Runs 3 concurrent tasks: `ws_writer` (serialized `_send_queue`), `redis_listener` (pure-Python `_AsyncRESP2Parser` polling `robo:events` and forwarding `checkin_complete`, `notification_sent`, `host_acknowledged`, and `wayfinding`), and `audio_loop` (Silero VAD -> Faster-Whisper STT -> `run_agent()` -> `synthesise_stream()` Kokoro TTS).
   - `vad.py`, `stt.py`, `tts.py`, `tts_handler.py`: Audio segmentation, transcription, sentence-streaming synthesis, and HTTP TTS endpoint.
 - **Text Chat & SSE Pipeline (`app/chat/http_handler.py`):**
   - `POST /chat/{kiosk_id}/session` creates a shared `session_uuid` reused by both HTTP chat and voice WebSocket.
@@ -35,8 +35,10 @@ watched_paths:
   - `app/tools/appointments.py`: `lookup_appointment` (exact code or `pg_trgm` fuzzy match `> 0.3`, confident `>= 0.45`, filters `status = 'scheduled'`), `check_availability`, `confirm_appointment`, `update_checkin_status` (publishes `checkin_complete`).
   - `app/tools/notifications.py`: `notify_host` (posts push notification to Ntfy with `/acknowledge/{appointment_id}?session_uuid=...` action link, sets `notification_sent`, publishes `notification_sent`).
   - `app/tools/hosts.py`, `app/tools/info.py`: Active host listing and reception info lookup.
-- **Acknowledgement & Health APIs (`app/api/`):**
+  - `app/wayfinding/graph.py`, `app/tools/wayfinding.py`: NetworkX shortest-path routing (`compute_directions`) over `data/building_graph.json` (20 nodes, 20 edges, room aliases) and `get_directions` tool publishing `session_uuid`-scoped `wayfinding` events to `robo:events`.
+- **Acknowledgement, Wayfinding & Health APIs (`app/api/`):**
   - `acknowledge.py`: `GET /acknowledge/{appointment_id}` idempotently sets `notification_acknowledged = True`, publishes `host_acknowledged` to `robo:events`, and returns a mobile-friendly HTML confirmation card.
+  - `wayfinding.py`: `GET /wayfinding/floor-plan/{floor}` serves `data/floor_plan_f{1,2}.svg` (`image/svg+xml`) for floors 1 and 2 (`404` otherwise).
   - `health.py`: `/health` and `/ping` liveness/readiness checks.
 - **Frontend (`frontend/index.html`, `frontend/worklet.js`):** Single-page kiosk client using `AudioWorklet` (16kHz Int16 PCM capture), Web Audio playback, HTTP chat, SSE + WebSocket `ui_update` listeners for check-in status badges.
 
@@ -49,7 +51,7 @@ watched_paths:
 - **Migrations (`alembic.ini` -> `app/db/migrations/versions/`):** Managed via Alembic; auto-upgraded to `head` during FastAPI `lifespan` startup.
 - **Redis 7 (`app/session/manager.py`):**
   - Keys `session:{kiosk_id}:{session_uuid}` with 30-minute TTL (`SESSION_TTL = 1800`), updated with optimistic locking (`WATCH`/`MULTI`, 3 retries). Stores `visitor_name`, `current_appointment_id`, `host_id`, `checkin_stage`, and serialized `conversation_history`.
-  - Pub/Sub channel `robo:events` carries JSON events (`checkin_complete`, `notification_sent`, `host_acknowledged`) scoped by `session_uuid`.
+  - Pub/Sub channel `robo:events` carries JSON events (`checkin_complete`, `notification_sent`, `host_acknowledged`, `wayfinding`) scoped by `session_uuid`.
 
 ## 3. Auth, Security & Domain Invariants
 - **No Auth / Rate Limiting Yet:** Endpoints (`/ws/voice/{kiosk_id}`, `/chat/{kiosk_id}`, `/acknowledge/{appointment_id}`) currently have no authentication or rate limiting (tracked in `.agents/state/OPEN_ISSUES.md`).

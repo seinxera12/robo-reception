@@ -1,5 +1,5 @@
 ---
-last_synced_commit: fbfc8a04c048b67e7cd0097cdddeef56e9177de4
+last_synced_commit: b9285a86912b9c4ba5604a8ba849a0fd9484773f
 watched_paths:
   - app/
   - frontend/
@@ -21,7 +21,7 @@ watched_paths:
 - **No rate limiting or metrics/monitoring:** `app/main.py:127-145` has no rate-limiting middleware or Prometheus/health metrics beyond `/health` and `/ping`.
 
 ## Testing & Tooling Debt
-- **No automated test suite:** `tests/` has zero `test_*.py` files; `Makefile:19-20` targets `tests/integration/` which does not exist. Only standalone `test_logging_setup.py` exists at repo root.
+- **Limited automated test coverage:** `tests/test_wayfinding.py` covers wayfinding graph/SVG/tool/API unit tests (19 tests), but existing tools (`appointments.py`, `notifications.py`, `hosts.py`, `info.py`), session/WS/SSE handlers, and `tests/integration/` (`Makefile:19-20`) still lack automated tests.
 - **No linter/typechecker configured:** `pyproject.toml:31-35` only lists `pytest` and `pytest-asyncio` in dev dependencies (no `ruff` or `mypy`/`pyright`).
 
 ## Cleanup & Technical Debt

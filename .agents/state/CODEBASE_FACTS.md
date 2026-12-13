@@ -49,7 +49,8 @@
 │   ├── api/
 │   │   ├── __init__.py
 │   │   ├── acknowledge.py
-│   │   └── health.py
+│   │   ├── health.py
+│   │   └── wayfinding.py
 │   ├── chat/
 │   │   ├── __init__.py
 │   │   └── http_handler.py
@@ -67,7 +68,8 @@
 │   │   ├── appointments.py
 │   │   ├── hosts.py
 │   │   ├── info.py
-│   │   └── notifications.py
+│   │   ├── notifications.py
+│   │   └── wayfinding.py
 │   ├── voice/
 │   │   ├── __init__.py
 │   │   ├── stt.py
@@ -76,6 +78,8 @@
 │   │   ├── vad.py
 │   │   └── ws_handler.py
 │   ├── wayfinding/
+│   │   ├── __init__.py
+│   │   └── graph.py
 │   ├── __init__.py
 │   ├── config.py
 │   ├── logging_config.py
@@ -85,7 +89,10 @@
 │   └── ntfy/
 │       └── server.yml
 ├── data/
-│   └── faq.json
+│   ├── building_graph.json
+│   ├── faq.json
+│   ├── floor_plan_f1.svg
+│   └── floor_plan_f2.svg
 ├── docs/
 │   ├── logs/ (5 files)
 │   ├── SETUP.md
@@ -93,7 +100,7 @@
 ├── frontend/
 │   ├── index.html
 │   └── worklet.js
-├── tests/ (0 files)
+├── tests/ (1 files)
 ├── .env
 ├── .env.example
 ├── .gitattributes
@@ -118,7 +125,7 @@
 
 ## Entrypoints & Modules
 - `app/main.py`: FastAPI entrypoint (`uvicorn app.main:app`); subpackages: agent, alembic, api, chat, db, notifications, session, tools, voice, wayfinding
-- `app/tools/`: PydanticAI tool modules (appointments, hosts, info, notifications)
+- `app/tools/`: PydanticAI tool modules (appointments, hosts, info, notifications, wayfinding)
 - `frontend/` (mounted at `/static`): index.html, worklet.js
 
 ## Database & Migrations
@@ -131,5 +138,5 @@
 ## Scripts & Test Inventory
 - Python/uv project (`pyproject.toml`, `uv.lock`, `.python-version`)
 - `Makefile` targets: `agent-anchor, agent-lint, agent-snapshot, agent-sync, agent-verify, down, logs, reset, seed, smoke, up`
-- `tests/`: 0 files
+- `tests/`: 1 files
 - Standalone smoke script: `test_logging_setup.py`
